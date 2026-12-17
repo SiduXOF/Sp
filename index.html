@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0720">
+  <meta name="description" content="Un juego de evolución en el navegador: de una célula al espacio.">
+  <title>Primordia</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Capa 0: canvas 2D a pantalla completa (fondo, criatura, gameplay futuro) -->
+  <canvas id="game-canvas" aria-hidden="true"></canvas>
+
+  <!-- Capa 1: UI en DOM. El contenedor no captura clics; solo los paneles y botones -->
+  <div id="ui">
+
+    <!-- HUD minimalista (solo visible durante la partida) -->
+    <header id="hud" class="hud" hidden>
+      <div class="pill" id="hud-stage-pill"><span id="hud-stage">Fase celular</span></div>
+      <div class="pill">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6M8.5 8h7M8.5 16h7"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span id="hud-dna">0</span><span class="dim">ADN</span>
+      </div>
+      <div class="evo" id="hud-evo" role="progressbar" aria-label="Progreso de evolución"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="evo-fill" id="hud-evo-fill"></div>
+      </div>
+    </header>
+
+    <!-- Botón de sonido (visible en todas las pantallas) -->
+    <button id="btn-mute" class="icon-btn" type="button" aria-label="Silenciar sonido" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+        <path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="slash" d="M16.5 9.5l5 5M21.5 9.5l-5 5"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Menú principal -->
+    <main id="screen-menu" class="screen">
+      <section class="card menu-card" aria-labelledby="game-title">
+        <header class="brand">
+          <h1 id="game-title" class="logo">Primordia</h1>
+          <p class="tagline">De una célula al cosmos</p>
+        </header>
+
+        <nav class="menu-actions" aria-label="Menú principal">
+          <button id="btn-new" class="btn btn-primary" type="button">Nueva Partida</button>
+          <button id="btn-continue" class="btn" type="button" disabled>Continuar</button>
+          <div class="btn-row">
+            <button id="btn-import" class="btn btn-sm" type="button">Importar JSON</button>
+            <button id="btn-export" class="btn btn-sm" type="button">Exportar JSON</button>
+          </div>
+        </nav>
+
+        <fieldset class="quality">
+          <legend>Calidad gráfica</legend>
+          <div class="seg">
+            <label><input type="radio" name="quality" value="low"><span>Baja</span></label>
+            <label><input type="radio" name="quality" value="medium"><span>Media</span></label>
+          </div>
+        </fieldset>
+
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </section>
+    </main>
+
+    <!-- Pantalla placeholder de la partida (se sustituirá por las fases reales) -->
+    <section id="screen-placeholder" class="screen screen-game" hidden>
+      <div class="card info-card">
+        <h2 id="ph-name" class="creature-name">Criatura</h2>
+        <dl class="stats">
+          <dt>Etapa</dt><dd id="ph-stage">—</dd>
+          <dt>ADN</dt><dd id="ph-dna">0</dd>
+          <dt>Dieta</dt><dd id="ph-diet">—</dd>
+          <dt>Evolución</dt><dd id="ph-evo">0%</dd>
+        </dl>
+        <p class="note">La fase celular llegará en el siguiente paso. Tu partida ya está guardada.</p>
+        <button id="btn-back" class="btn" type="button">Volver al menú</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <noscript>Este juego necesita JavaScript activado para funcionar.</noscript>
+
+  <!-- ES Modules nativos: sin bundler. Requiere servirse por http(s), no por file:// -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
